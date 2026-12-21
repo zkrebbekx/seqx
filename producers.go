@@ -30,7 +30,7 @@ func Range[I integer](start, stop I) iter.Seq[I] {
 // nothing.
 func Repeat[T any](v T, n int) iter.Seq[T] {
 	return func(yield func(T) bool) {
-		for i := 0; i < n; i++ {
+		for range n {
 			if !yield(v) {
 				return
 			}
