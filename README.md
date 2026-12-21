@@ -15,7 +15,7 @@ everything.
 - **No wrapper type.** Every function takes and returns `iter.Seq[T]` /
   `iter.Seq2[K,V]`. Drop it into existing iterator code; mix freely with the
   standard library.
-- **Zero dependencies.** Go 1.23+.
+- **Zero dependencies.** Go 1.26+.
 
 ```go
 import "github.com/zkrebbekx/seqx"

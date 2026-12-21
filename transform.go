@@ -112,6 +112,9 @@ func DropWhile[T any](seq iter.Seq[T], pred func(T) bool) iter.Seq[T] {
 // allocated and owned by the consumer.
 func Chunk[T any](seq iter.Seq[T], size int) iter.Seq[[]T] {
 	if size <= 0 {
+		// Like slices.Chunk: size <= 0 is a programmer error, and an iter.Seq
+		// has no way to return an error.
+		// ast-grep-ignore: no-panic-in-library
 		panic("seqx: Chunk size must be positive")
 	}
 	return func(yield func([]T) bool) {

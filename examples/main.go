@@ -16,8 +16,12 @@ type order struct {
 
 func main() {
 	orders := []order{
-		{"alice", 1200}, {"bob", 50}, {"alice", 800},
-		{"carol", 3000}, {"bob", 1500}, {"carol", 250},
+		{"alice", 1200},
+		{"bob", 50},
+		{"alice", 800},
+		{"carol", 3000},
+		{"bob", 1500},
+		{"carol", 250},
 	}
 
 	// Lazy pipeline: keep orders over $1, total cents per customer.

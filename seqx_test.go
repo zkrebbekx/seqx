@@ -5,9 +5,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/zkrebbekx/seqx"
-
 	. "github.com/smartystreets/goconvey/convey"
+
+	"github.com/zkrebbekx/seqx"
 )
 
 // naturals is an unbounded sequence 0,1,2,... used to prove laziness and
@@ -130,13 +130,13 @@ func TestTerminals(t *testing.T) {
 	Convey("Given 1..5", t, func() {
 		src := func() iter.Seq[int] { return seqx.Range(1, 6) }
 
-		Convey("Reduce / Sum / Count", func() {
+		Convey("When it is reduced, summed and counted", func() {
 			So(seqx.Reduce(src(), 0, func(a, v int) int { return a + v }), ShouldEqual, 15)
 			So(seqx.Sum(src()), ShouldEqual, 15)
 			So(seqx.Count(src()), ShouldEqual, 5)
 		})
 
-		Convey("Min / Max over an empty and non-empty sequence", func() {
+		Convey("When Min and Max read an empty and a non-empty sequence", func() {
 			mn, ok1 := seqx.Min(src())
 			mx, ok2 := seqx.Max(src())
 			So(ok1, ShouldBeTrue)
@@ -148,19 +148,19 @@ func TestTerminals(t *testing.T) {
 			So(okEmpty, ShouldBeFalse)
 		})
 
-		Convey("Any / All", func() {
+		Convey("When Any and All test a predicate", func() {
 			So(seqx.Any(src(), func(n int) bool { return n == 3 }), ShouldBeTrue)
 			So(seqx.All(src(), func(n int) bool { return n > 0 }), ShouldBeTrue)
 			So(seqx.All(src(), func(n int) bool { return n > 2 }), ShouldBeFalse)
 			So(seqx.All(seqx.Of[int](), func(int) bool { return false }), ShouldBeTrue) // vacuous
 		})
 
-		Convey("First on empty", func() {
+		Convey("When First reads an empty sequence", func() {
 			_, ok := seqx.First(seqx.Of[int]())
 			So(ok, ShouldBeFalse)
 		})
 
-		Convey("GroupBy / ToMap / Partition", func() {
+		Convey("When it is grouped, mapped and partitioned", func() {
 			groups := seqx.GroupBy(src(), func(n int) string {
 				if n%2 == 0 {
 					return "even"
